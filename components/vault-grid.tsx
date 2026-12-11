@@ -214,7 +214,7 @@ export function VaultGrid() {
       <canvas ref={canvasRef} />
       <div className="ak-scan" />
       <div className="ak-vault-hud ak-mono">
-        <span>agents ▸ keycard gates ▸ vaults</span>
+        <span className="hidden sm:inline">agents ▸ keycard gates ▸ vaults</span><span className="sm:hidden">live</span>
         <span>
           <span className="cyan">runs <span ref={runsRef}>0</span></span>
           &nbsp;&nbsp;
