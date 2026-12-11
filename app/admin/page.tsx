@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { createClient } from "@/lib/supabase/client";
+import { SiteFooter } from "@/components/site-footer";
 
 type AgentKey = "guard" | "diagnose" | "stackmap";
 type Card = { agent: AgentKey; revoked: boolean };
@@ -245,6 +246,7 @@ export default function AdminPage() {
           function. The orchestrator reads your keycards <em>as you</em> (RLS) before any model call, and a revoked agent never runs.
         </p>
       </section>
+      <SiteFooter />
     </main>
   );
 }

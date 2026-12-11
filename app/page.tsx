@@ -1,6 +1,7 @@
 import { VaultGrid } from "@/components/vault-grid";
 import { AttackReplay } from "@/components/attack-replay";
 import { VaultPanel } from "@/components/vault-panel";
+import { SiteFooter } from "@/components/site-footer";
 
 const HOW = [
   {
@@ -36,12 +37,14 @@ export default function Home() {
           <a href="#" className="ak-mono flex items-center gap-2 text-sm">
             <span style={{ color: "var(--ak-cyan)" }}>▣</span> agent<span style={{ color: "var(--ak-dim)" }}>·</span>keycard
           </a>
-          <div className="ak-mono hidden items-center gap-7 text-xs sm:flex">
+          <div className="ak-mono hidden items-center gap-7 text-xs md:flex">
+            <a className="l" href="#break">try it</a>
             <a className="l" href="#how">how it works</a>
             <a className="l" href="#supabase">supabase</a>
-            <a className="l" href="#why">why</a>
+            <a className="l" href="/admin">admin</a>
+            <a className="l" href="https://x.com/techlifejosh" target="_blank" rel="noreferrer">built by josh ↗</a>
           </div>
-          <a href="#break" className="ak-mono text-xs" style={{ color: "var(--ak-cyan)" }}>try to break it →</a>
+          <a href="#early" className="ak-mono text-xs" style={{ color: "var(--ak-cyan)" }}>early access →</a>
         </div>
       </nav>
 
@@ -184,16 +187,12 @@ export default function Home() {
           </div>
           <div className="mt-14">
             <a href="#break" className="ak-btn ak-btn-primary">Try to break it <span className="k">→</span></a>
+            <a href="/admin" className="ak-btn ak-btn-ghost ml-3">Open admin</a>
           </div>
         </div>
       </section>
 
-      <footer className="ak-mono border-t py-10 text-xs" style={{ borderColor: "var(--ak-line)", color: "var(--ak-dim)" }}>
-        <div className="ak-wrap flex flex-col justify-between gap-3 sm:flex-row">
-          <span>▣ agent·keycard — supabase builder day</span>
-          <span>the AI can be fooled. the database can&apos;t.</span>
-        </div>
-      </footer>
+      <SiteFooter />
     </main>
   );
 }

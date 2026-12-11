@@ -1,0 +1,80 @@
+"use client";
+
+import { useState } from "react";
+import { createClient } from "@/lib/supabase/client";
+
+export const SOCIALS = [
+  { label: "X", href: "https://x.com/techlifejosh" },
+  { label: "Instagram", href: "https://www.instagram.com/techlifewithjosh" },
+  { label: "LinkedIn", href: "https://www.linkedin.com/in/joshua-lewis-551371a4/" },
+];
+
+export function WaitlistForm() {
+  const [email, setEmail] = useState("");
+  const [state, setState] = useState<"idle" | "busy" | "done" | "error">("idle");
+  const [msg, setMsg] = useState("");
+
+  async function onSubmit(e: React.FormEvent) {
+    e.preventDefault();
+    const v = email.trim().toLowerCase();
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v)) { setState("error"); setMsg("That email doesn't look right."); return; }
+    setState("busy");
+    const { error } = await createClient().from("waitlist").insert({ email: v, source: "landing" });
+    if (error && error.code !== "23505") { setState("error"); setMsg("Couldn't save that. Try again?"); return; }
+    setState("done");
+    setMsg(error ? "You're already on the list." : "You're on the list. We'll be in touch.");
+  }
+
+  return (
+    <form onSubmit={onSubmit} className="flex w-full max-w-md flex-col gap-3 sm:flex-row">
+      <input
+        type="email" required value={email} onChange={(e) => setEmail(e.target.value)}
+        placeholder="you@company.com" aria-label="Work email" disabled={state === "done"}
+        className="ak-mono h-12 flex-1 rounded-sm px-4 text-sm outline-none"
+        style={{ background: "#08080a", border: "1px solid var(--ak-line)", color: "var(--ak-ink)" }}
+      />
+      <button type="submit" disabled={state === "busy" || state === "done"} className="ak-btn ak-btn-primary justify-center disabled:opacity-60">
+        {state === "busy" ? "saving…" : state === "done" ? "✓ joined" : "Get early access"}
+      </button>
+      {msg && (
+        <p className="ak-mono text-xs sm:absolute sm:mt-14" role="status"
+          style={{ color: state === "error" ? "var(--ak-red)" : "var(--ak-cyan)" }}>{msg}</p>
+      )}
+    </form>
+  );
+}
+
+export function SiteFooter() {
+  return (
+    <>
+      <section id="early" className="ak-section">
+        <div className="ak-wrap grid gap-8 md:grid-cols-[1.2fr_1fr] md:items-center">
+          <div>
+            <p className="ak-eyebrow ak-mono"><b>◆</b>&nbsp; early access</p>
+            <h2 className="ak-h2 mt-4">Give your agents <em>keycards</em> before they get the master key.</h2>
+            <p className="ak-lede mt-5" style={{ fontSize: 18 }}>
+              Working with teams rolling out AI agents across their tools. Join the list for the hosted version.
+            </p>
+          </div>
+          <div className="relative"><WaitlistForm /></div>
+        </div>
+      </section>
+      <footer className="ak-mono border-t py-10 text-xs" style={{ borderColor: "var(--ak-line)", color: "var(--ak-mut)" }}>
+        <div className="ak-wrap flex flex-col justify-between gap-5 sm:flex-row sm:items-center">
+          <div className="flex flex-col gap-1">
+            <span style={{ color: "var(--ak-ink)" }}>▣ Built by Josh · Tech Life with Josh</span>
+            <span style={{ color: "var(--ak-dim)" }}>The AI can be fooled. The database can&apos;t.</span>
+          </div>
+          <div className="flex flex-wrap gap-5">
+            {SOCIALS.map((s) => (
+              <a key={s.label} href={s.href} target="_blank" rel="noreferrer" className="transition hover:text-[var(--ak-cyan)]">
+                {s.label} ↗
+              </a>
+            ))}
+            <a href="https://github.com/chakra-digital/agent-keycard" target="_blank" rel="noreferrer" className="transition hover:text-[var(--ak-cyan)]">GitHub ↗</a>
+          </div>
+        </div>
+      </footer>
+    </>
+  );
+}
