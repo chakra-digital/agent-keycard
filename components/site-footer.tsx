@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { createClient } from "@/lib/supabase/client";
+import { SocialIcons } from "@/components/social-icons";
 
 export const SOCIALS = [
   { label: "X", href: "https://x.com/techlifejosh" },
@@ -34,7 +35,7 @@ export function WaitlistForm() {
         style={{ background: "#08080a", border: "1px solid var(--ak-line)", color: "var(--ak-ink)" }}
       />
       <button type="submit" disabled={state === "busy" || state === "done"} className="ak-btn ak-btn-primary justify-center disabled:opacity-60">
-        {state === "busy" ? "saving…" : state === "done" ? "✓ joined" : "Get early access"}
+        {state === "busy" ? "saving…" : state === "done" ? "✓ joined" : "Get updates"}
       </button>
       {msg && (
         <p className="ak-mono text-xs sm:absolute sm:mt-14" role="status"
@@ -50,10 +51,10 @@ export function SiteFooter() {
       <section id="early" className="ak-section">
         <div className="ak-wrap grid gap-8 md:grid-cols-[1.2fr_1fr] md:items-center">
           <div>
-            <p className="ak-eyebrow ak-mono"><b>◆</b>&nbsp; early access</p>
-            <h2 className="ak-h2 mt-4">Give your agents <em>keycards</em> before they get the master key.</h2>
+            <p className="ak-eyebrow ak-mono"><b>◆</b>&nbsp; newsletter · early access</p>
+            <h2 className="ak-h2 mt-4">Get updates as <em>Agent Keycard</em> ships.</h2>
             <p className="ak-lede mt-5" style={{ fontSize: 18 }}>
-              Working with teams rolling out AI agents across their tools. Join the list for the hosted version.
+              For teams rolling out AI agents across their tools. Early access, build notes and launch news. No spam.
             </p>
           </div>
           <div className="relative"><WaitlistForm /></div>
@@ -65,13 +66,13 @@ export function SiteFooter() {
             <span style={{ color: "var(--ak-ink)" }}>▣ Built by Josh · Tech Life with Josh</span>
             <span style={{ color: "var(--ak-dim)" }}>The AI can be fooled. The database can&apos;t.</span>
           </div>
-          <div className="flex flex-wrap gap-5">
-            {SOCIALS.map((s) => (
-              <a key={s.label} href={s.href} target="_blank" rel="noreferrer" className="transition hover:text-[var(--ak-cyan)]">
-                {s.label} ↗
-              </a>
-            ))}
-            <a href="https://github.com/chakra-digital/agent-keycard" target="_blank" rel="noreferrer" className="transition hover:text-[var(--ak-cyan)]">GitHub ↗</a>
+          <div className="flex flex-col items-start gap-3 sm:items-end">
+            <SocialIcons size={16} />
+            <div className="flex flex-wrap gap-4 text-[11px]" style={{ color: "var(--ak-dim)" }}>
+              <a href="https://github.com/chakra-digital/agent-keycard" target="_blank" rel="noreferrer" className="transition hover:text-[var(--ak-cyan)]">GitHub ↗</a>
+              <a href="https://agent-keycard.vercel.app" target="_blank" rel="noreferrer" className="transition hover:text-[var(--ak-cyan)]">v2 · R&amp;D build · Builder Day submission ↗</a>
+              <a href="https://webdev.teknium.io" target="_blank" rel="noreferrer" className="transition hover:text-[var(--ak-cyan)]">design language: Uncommon Web ↗</a>
+            </div>
           </div>
         </div>
       </footer>

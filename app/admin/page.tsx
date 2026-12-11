@@ -15,28 +15,28 @@ const AGENTS: { key: AgentKey; name: string; job: string; can: string[]; cannot:
   {
     key: "guard",
     name: "Guard",
-    job: "Flags prompt injection and data-leak attempts",
-    can: ["read: your mission text", "write: one verdict card"],
-    cannot: ["other vaults", "audit log", "service keys"],
+    job: "Checks every task for injection and data-leak attempts",
+    can: ["read: your task text", "write: one verdict card"],
+    cannot: ["other workspaces", "audit log", "service keys"],
   },
   {
     key: "diagnose",
-    name: "Diagnose",
-    job: "Names the bottleneck and a 30-day fix",
-    can: ["read: your mission text", "write: one result card"],
-    cannot: ["other vaults", "audit log", "service keys"],
+    name: "Analyst",
+    job: "Finds the root cause and next steps",
+    can: ["read: your task text", "write: one result card"],
+    cannot: ["other workspaces", "audit log", "service keys"],
   },
   {
     key: "stackmap",
-    name: "Stack Map",
-    job: "Picks the two tools to connect first",
-    can: ["read: your mission text", "write: one result card"],
-    cannot: ["other vaults", "audit log", "service keys"],
+    name: "Integrator",
+    job: "Picks the two systems to connect first",
+    can: ["read: your task text", "write: one result card"],
+    cannot: ["other workspaces", "audit log", "service keys"],
   },
 ];
 
 const EVENT_LABEL: Record<string, { label: string; color: string }> = {
-  mission_run: { label: "mission run", color: "var(--ak-cyan)" },
+  mission_run: { label: "task run", color: "var(--ak-cyan)" },
   attack_blocked: { label: "attack blocked", color: "var(--ak-amber)" },
   keycard_revoked: { label: "keycard revoked", color: "var(--ak-red)" },
   keycard_restored: { label: "keycard restored", color: "var(--ak-ink)" },
@@ -125,7 +125,7 @@ export default function AdminPage() {
             <span style={{ color: "var(--ak-cyan)" }}>▣</span> agent<span style={{ color: "var(--ak-dim)" }}>·</span>keycard
             <span className="ml-2 rounded-sm px-1.5 py-0.5 text-[10px]" style={{ border: "1px solid var(--ak-line)", color: "var(--ak-mut)" }}>ADMIN</span>
           </Link>
-          <Link href="/#break" className="ak-mono text-xs" style={{ color: "var(--ak-cyan)" }}>← run a mission</Link>
+          <Link href="/#break" className="ak-mono text-xs" style={{ color: "var(--ak-cyan)" }}>← run a task</Link>
         </div>
       </nav>
 
@@ -202,7 +202,7 @@ export default function AdminPage() {
             </div>
             <div className="ak-mono p-4 text-xs leading-relaxed">
               {blocked.length === 0 ? (
-                <p style={{ color: "var(--ak-dim)" }}>None yet. Go tap RATTLE on the home page, then come back.</p>
+                <p style={{ color: "var(--ak-dim)" }}>None yet. Try the injection attack on the home page, then come back.</p>
               ) : blocked.map((b) => (
                 <div key={b.id} className="border-b py-2 last:border-0" style={{ borderColor: "var(--ak-line)" }}>
                   <span style={{ color: "var(--ak-amber)" }}>▲ {ago(b.created_at)}</span>{" "}
@@ -215,7 +215,7 @@ export default function AdminPage() {
           {/* global audit trail */}
           <div className="ak-panel">
             <div className="ak-panel-bar ak-mono">
-              <span>audit trail · all vaults</span><span>events only · no raw text</span>
+              <span>audit trail · all workspaces</span><span>events only · no raw text</span>
             </div>
             <div className="ak-mono p-4 text-xs leading-relaxed">
               {feed.map((f, i) => {

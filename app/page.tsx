@@ -3,6 +3,7 @@ import { AttackReplay } from "@/components/attack-replay";
 import { VaultPanel } from "@/components/vault-panel";
 import { SiteFooter } from "@/components/site-footer";
 import { DemoQR } from "@/components/demo-qr";
+import { SocialIcons } from "@/components/social-icons";
 
 const HOW = [
   {
@@ -41,11 +42,14 @@ export default function Home() {
           <div className="ak-mono hidden items-center gap-7 text-xs md:flex">
             <a className="l" href="#break">try it</a>
             <a className="l" href="#how">how it works</a>
-            <a className="l" href="#supabase">supabase</a>
             <a className="l" href="/admin">admin</a>
-            <a className="l" href="https://x.com/techlifejosh" target="_blank" rel="noreferrer">built by josh ↗</a>
           </div>
-          <a href="#early" className="ak-mono text-xs" style={{ color: "var(--ak-cyan)" }}>early access →</a>
+          <div className="flex items-center gap-5">
+            <a href="#early" className="ak-mono rounded-sm px-3 py-1.5 text-xs" style={{ color: "#001417", background: "var(--ak-cyan)", fontWeight: 600 }}>
+              get updates
+            </a>
+            <div className="hidden sm:block"><SocialIcons /></div>
+          </div>
         </div>
       </nav>
 
@@ -63,7 +67,7 @@ export default function Home() {
         <div className="mt-8 flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
           <p className="ak-lede">
             Every company is about to hand AI agents the master key. Agent Keycard gives each agent{" "}
-            <strong>a keycard instead</strong>: even if you trick the AI, Postgres won&apos;t open anyone else&apos;s box.
+            <strong>a keycard instead</strong>: even if someone tricks the AI, the database won&apos;t hand over anyone else&apos;s data.
           </p>
           <div className="ak-cta flex flex-wrap gap-3">
             <a href="#break" className="ak-btn ak-btn-primary">
@@ -80,10 +84,10 @@ export default function Home() {
           <div className="mb-8 flex flex-col justify-between gap-4 md:flex-row md:items-end">
             <div>
               <p className="ak-eyebrow ak-mono"><b>▲</b>&nbsp; try to break it</p>
-              <h2 className="ak-h2 mt-4">Fool the AI. <em>Still locked out.</em></h2>
+              <h2 className="ak-h2 mt-4">Try to misuse the agents. <em>Your data stays put.</em></h2>
             </div>
             <p className="ak-mono max-w-sm text-xs leading-relaxed" style={{ color: "var(--ak-mut)" }}>
-              Tap the red RATTLE chip. Then open this page in an incognito window: two vaults, zero overlap.
+              Run a real task, or try the injection attack. Then open this page in a private window: two workspaces, zero overlap.
             </p>
           </div>
           {process.env.NEXT_PUBLIC_SUPABASE_URL ? <VaultPanel /> : <AttackReplay />}
