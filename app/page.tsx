@@ -1,6 +1,5 @@
 import { VaultGrid } from "@/components/vault-grid";
 import { AttackReplay } from "@/components/attack-replay";
-import { RevealOnScroll } from "@/components/reveal";
 import { VaultPanel } from "@/components/vault-panel";
 
 const HOW = [
@@ -31,7 +30,6 @@ const SUPA = [
 export default function Home() {
   return (
     <main className="min-h-screen">
-      <RevealOnScroll />
 
       <nav className="ak-nav">
         <div className="ak-wrap flex h-14 items-center justify-between">
@@ -80,7 +78,7 @@ export default function Home() {
       {/* BREAK IT */}
       <section id="break" className="ak-section mt-20">
         <div className="ak-wrap grid gap-10 md:grid-cols-[1fr_1.25fr] md:items-center">
-          <div className="ak-reveal">
+          <div>
             <p className="ak-eyebrow ak-mono"><b>▲</b>&nbsp; try to break it</p>
             <h2 className="ak-h2 mt-5">Fool the AI.<br /><em>Still locked out.</em></h2>
             <p className="ak-lede mt-6" style={{ fontSize: 18 }}>
@@ -88,14 +86,16 @@ export default function Home() {
               so even a jailbroken prompt can&apos;t see anyone else&apos;s data.
             </p>
           </div>
-          <div className="ak-reveal">
+          <div>
             <AttackReplay />
           </div>
         </div>
+        {process.env.NEXT_PUBLIC_SUPABASE_URL && (
         <div id="vault" className="ak-wrap mt-16">
           <p className="ak-eyebrow ak-mono mb-5"><b>■</b>&nbsp; your vault · live · open it in incognito too, you won&apos;t see each other</p>
           <VaultPanel />
         </div>
+        )}
       </section>
 
       {/* HOW */}
@@ -105,7 +105,7 @@ export default function Home() {
             <h2 className="ak-h2">How it <em>works</em></h2>
             <p className="ak-mono text-xs" style={{ color: "var(--ak-mut)" }}>keycard → agents → lock</p>
           </div>
-          <div className="ak-grid3 ak-reveal">
+          <div className="ak-grid3">
             {HOW.map((h) => (
               <div key={h.n} className="ak-cell">
                 <span className="ak-num ak-mono">{h.n}</span>
@@ -144,7 +144,7 @@ export default function Home() {
             <p className="ak-eyebrow ak-mono"><b>◆</b>&nbsp; the stack</p>
             <h2 className="ak-h2 mt-5">Built on <em>Supabase</em></h2>
           </div>
-          <div className="ak-grid4 ak-reveal">
+          <div className="ak-grid4">
             {SUPA.map((s, i) => (
               <div key={s.t} className="ak-cell">
                 <span className="ak-num ak-mono">{String(i + 1).padStart(2, "0")}</span>
@@ -158,7 +158,7 @@ export default function Home() {
 
       {/* WHY */}
       <section id="why" className="ak-section">
-        <div className="ak-wrap ak-reveal">
+        <div className="ak-wrap">
           <p className="ak-eyebrow ak-mono"><b>●</b>&nbsp; why it matters</p>
           <h2 className="ak-h2 mt-5" style={{ maxWidth: "18ch" }}>
             Agents are getting access to everything. <em>Governance can&apos;t live in the prompt.</em>

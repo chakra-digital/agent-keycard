@@ -165,10 +165,7 @@ html { scroll-behavior: smooth; }
 .ak-caret { display: inline-block; width: .6em; height: 1.1em; vertical-align: -0.2em; background: var(--ak-cyan); animation: ak-blink 1s steps(1) infinite; }
 @keyframes ak-blink { 50% { opacity: 0; } }
 
-.ak-reveal { opacity: 0; transform: translateY(14px); transition: opacity .7s ease, transform .7s ease; }
-.ak-reveal.in { opacity: 1; transform: none; }
 @media (prefers-reduced-motion: reduce) {
-  .ak-reveal { opacity: 1; transform: none; transition: none; }
   .ak-dot, .ak-caret { animation: none; }
 }
 .ak-scan { pointer-events: none; position: absolute; inset: 0;
