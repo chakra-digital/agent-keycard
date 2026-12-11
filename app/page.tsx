@@ -2,6 +2,7 @@ import { VaultGrid } from "@/components/vault-grid";
 import { AttackReplay } from "@/components/attack-replay";
 import { VaultPanel } from "@/components/vault-panel";
 import { SiteFooter } from "@/components/site-footer";
+import { DemoQR } from "@/components/demo-qr";
 
 const HOW = [
   {
@@ -53,9 +54,12 @@ export default function Home() {
         <p className="ak-eyebrow ak-mono">
           <b>▣</b>&nbsp; agent keycard · agent governance on supabase
         </p>
-        <h1 className="ak-h1 ak-h1-product mt-6">
-          Scoped keys, an audit trail and a <em>kill switch</em> for every AI agent.
-        </h1>
+        <div className="mt-6 flex items-end justify-between gap-10">
+          <h1 className="ak-h1 ak-h1-product">
+            Scoped keys, an audit trail and a <em>kill switch</em> for every AI agent.
+          </h1>
+          <div className="hidden shrink-0 lg:block"><DemoQR /></div>
+        </div>
         <div className="mt-8 flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
           <p className="ak-lede">
             Every company is about to hand AI agents the master key. Agent Keycard gives each agent{" "}

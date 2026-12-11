@@ -30,7 +30,7 @@ export function WaitlistForm() {
       <input
         type="email" required value={email} onChange={(e) => setEmail(e.target.value)}
         placeholder="you@company.com" aria-label="Work email" disabled={state === "done"}
-        className="ak-mono h-12 flex-1 rounded-sm px-4 text-sm outline-none"
+        className="ak-mono h-12 w-full min-w-0 rounded-sm px-4 text-sm outline-none sm:flex-1"
         style={{ background: "#08080a", border: "1px solid var(--ak-line)", color: "var(--ak-ink)" }}
       />
       <button type="submit" disabled={state === "busy" || state === "done"} className="ak-btn ak-btn-primary justify-center disabled:opacity-60">

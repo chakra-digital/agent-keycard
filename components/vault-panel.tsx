@@ -212,11 +212,11 @@ export function VaultPanel() {
           ["agent runs", stats?.runs, "var(--ak-cyan)"],
           ["attacks blocked", stats?.blocked, "var(--ak-amber)"],
         ].map(([l, v, c]) => (
-          <div key={l as string} className="px-4 py-5" style={{ background: "var(--ak-bg)" }}>
+          <div key={l as string} className="px-3 py-4 sm:px-4 sm:py-5" style={{ background: "var(--ak-bg)" }}>
             <div className="text-[clamp(26px,5vw,44px)] font-semibold tracking-tight" style={{ color: c as string }}>
               {v == null ? "—" : Number(v).toLocaleString()}
             </div>
-            <div className="ak-eyebrow mt-1">{l as string} · live</div>
+            <div className="ak-eyebrow mt-1">{l as string}<span className="hidden sm:inline"> · live</span></div>
           </div>
         ))}
       </div>

@@ -175,3 +175,11 @@ html { scroll-behavior: smooth; }
   .ak-cta { width: 100%; }
   .ak-cta .ak-btn { flex: 1 1 auto; justify-content: center; }
 }
+.ak-qr-card { border: 1px solid var(--ak-line); background: var(--ak-card); padding: 14px; border-radius: 3px; width: 200px; }
+@media (max-width: 640px) {
+  .ak-section { padding-block: 52px; }
+  .ak-term { min-height: 0; font-size: 12px; }
+  .ak-cell { padding: 22px; }
+  .ak-eyebrow { font-size: 10px; letter-spacing: .12em; }
+  .ak-panel-bar { padding: 8px 12px; font-size: 10px; }
+}
