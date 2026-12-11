@@ -208,7 +208,7 @@ export function VaultPanel() {
       {/* world strip */}
       <div className="ak-mono lg:col-span-2 grid grid-cols-3 gap-px" style={{ background: "var(--ak-line)", border: "1px solid var(--ak-line)" }}>
         {[
-          ["vaults", stats?.vaults, "var(--ak-ink)"],
+          ["workspaces", stats?.vaults, "var(--ak-ink)"],
           ["agent runs", stats?.runs, "var(--ak-cyan)"],
           ["attacks blocked", stats?.blocked, "var(--ak-amber)"],
         ].map(([l, v, c]) => (

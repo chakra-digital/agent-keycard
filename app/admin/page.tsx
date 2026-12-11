@@ -233,7 +233,7 @@ export default function AdminPage() {
         </div>
 
         <div className="ak-mono mt-6 grid grid-cols-3 gap-px" style={{ background: "var(--ak-line)", border: "1px solid var(--ak-line)" }}>
-          {([["vaults", stats?.vaults, "var(--ak-ink)"], ["agent runs", stats?.runs, "var(--ak-cyan)"], ["attacks blocked", stats?.blocked, "var(--ak-amber)"]] as const).map(([l, v, c]) => (
+          {([["workspaces", stats?.vaults, "var(--ak-ink)"], ["agent runs", stats?.runs, "var(--ak-cyan)"], ["attacks blocked", stats?.blocked, "var(--ak-amber)"]] as const).map(([l, v, c]) => (
             <div key={l} className="px-3 py-4 sm:px-4 sm:py-5" style={{ background: "var(--ak-bg)" }}>
               <div className="text-[clamp(24px,4.5vw,40px)] font-semibold tracking-tight" style={{ color: c }}>{v == null ? "—" : Number(v).toLocaleString()}</div>
               <div className="ak-eyebrow mt-1">{l}<span className="hidden sm:inline"> · live</span></div>

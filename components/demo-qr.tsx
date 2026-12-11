@@ -14,7 +14,7 @@ export function DemoQR() {
         <QRCodeSVG value={url} size={148} level="M" />
       </div>
       <div className="ak-mono mt-3 text-[11px] leading-relaxed" style={{ color: "var(--ak-mut)" }}>
-        <span style={{ color: "var(--ak-cyan)" }}>scan to try it</span> · get your own vault
+        <span style={{ color: "var(--ak-cyan)" }}>scan to try it</span> · get your own workspace
         <br />
         {url.replace(/^https?:\/\//, "")}
       </div>
