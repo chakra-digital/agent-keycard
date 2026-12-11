@@ -46,56 +46,63 @@ export default function Home() {
       </nav>
 
       {/* HERO */}
-      <section className="ak-wrap pt-14 sm:pt-20">
+      <section className="ak-wrap pt-12 sm:pt-20">
         <p className="ak-eyebrow ak-mono">
-          <b>●</b>&nbsp; agent governance · built on supabase
+          <b>▣</b>&nbsp; agent keycard · agent governance on supabase
         </p>
-        <h1 className="ak-h1 mt-6">
-          Agent <em>Keycard</em>
+        <h1 className="ak-h1 ak-h1-product mt-6">
+          Scoped keys, an audit trail and a <em>kill switch</em> for every AI agent.
         </h1>
         <div className="mt-8 flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
           <p className="ak-lede">
             Every company is about to hand AI agents the master key. Agent Keycard gives each agent{" "}
             <strong>a keycard instead</strong>: even if you trick the AI, Postgres won&apos;t open anyone else&apos;s box.
           </p>
-          <div className="flex flex-wrap gap-3">
+          <div className="ak-cta flex flex-wrap gap-3">
             <a href="#break" className="ak-btn ak-btn-primary">
               Try to break it <span className="k">→</span>
             </a>
-            <a href="#how" className="ak-btn ak-btn-ghost">How it works</a>
+            <a href="/admin" className="ak-btn ak-btn-ghost">Open admin</a>
           </div>
-        </div>
-
-        <div className="ak-panel mt-14">
-          <div className="ak-panel-bar ak-mono">
-            <span><span className="ak-dot" />&nbsp;&nbsp;vaults.live</span>
-            <span>simulated traffic</span>
-          </div>
-          <VaultGrid />
         </div>
       </section>
 
-      {/* BREAK IT */}
-      <section id="break" className="ak-section mt-20">
-        <div className="ak-wrap grid gap-10 md:grid-cols-[1fr_1.25fr] md:items-center">
-          <div>
-            <p className="ak-eyebrow ak-mono"><b>▲</b>&nbsp; try to break it</p>
-            <h2 className="ak-h2 mt-5">Fool the AI.<br /><em>Still locked out.</em></h2>
-            <p className="ak-lede mt-6" style={{ fontSize: 18 }}>
-              Prompt injection works on models. It doesn&apos;t work on Postgres. The agent only ever holds your keycard,
-              so even a jailbroken prompt can&apos;t see anyone else&apos;s data.
+      {/* BREAK IT — the proof */}
+      <section id="break" className="ak-section mt-14 sm:mt-20">
+        <div className="ak-wrap">
+          <div className="mb-8 flex flex-col justify-between gap-4 md:flex-row md:items-end">
+            <div>
+              <p className="ak-eyebrow ak-mono"><b>▲</b>&nbsp; try to break it</p>
+              <h2 className="ak-h2 mt-4">Fool the AI. <em>Still locked out.</em></h2>
+            </div>
+            <p className="ak-mono max-w-sm text-xs leading-relaxed" style={{ color: "var(--ak-mut)" }}>
+              Tap the red RATTLE chip. Then open this page in an incognito window: two vaults, zero overlap.
             </p>
           </div>
+          {process.env.NEXT_PUBLIC_SUPABASE_URL ? <VaultPanel /> : <AttackReplay />}
+        </div>
+      </section>
+
+      {/* WORLD VIEW */}
+      <section className="ak-section">
+        <div className="ak-wrap grid gap-8 lg:grid-cols-[1fr_1.6fr] lg:items-center">
           <div>
-            <AttackReplay />
+            <p className="ak-eyebrow ak-mono"><b>●</b>&nbsp; what it looks like at scale</p>
+            <h2 className="ak-h2 mt-4">Every agent gets <em>one door.</em></h2>
+            <p className="ak-lede mt-5" style={{ fontSize: 18 }}>
+              Agents pass through a keycard gate into exactly one vault. Attacks bounce off the gate, and every
+              attempt lands in the audit trail.
+            </p>
+            <div className="mt-6"><AttackReplay /></div>
+          </div>
+          <div className="ak-panel">
+            <div className="ak-panel-bar ak-mono">
+              <span><span className="ak-dot" />&nbsp;&nbsp;vaults.live</span>
+              <span>simulated traffic</span>
+            </div>
+            <VaultGrid />
           </div>
         </div>
-        {process.env.NEXT_PUBLIC_SUPABASE_URL && (
-        <div id="vault" className="ak-wrap mt-16">
-          <p className="ak-eyebrow ak-mono mb-5"><b>■</b>&nbsp; your vault · live · open it in incognito too, you won&apos;t see each other</p>
-          <VaultPanel />
-        </div>
-        )}
       </section>
 
       {/* HOW */}
