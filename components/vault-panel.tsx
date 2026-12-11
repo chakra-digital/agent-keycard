@@ -106,7 +106,7 @@ export function VaultPanel() {
       if (error) throw error;
       setMissionId(m.id);
       setMine((x) => x + 1);
-      const { error: fe } = await s.functions.invoke("orchestrate", { body: { mission_id: m.id } });
+      const { error: fe } = await s.functions.invoke("orchestrate-v2", { body: { mission_id: m.id } });
       if (fe) throw fe;
     } catch (e) {
       setErr((e as Error).message ?? "Something went wrong");
