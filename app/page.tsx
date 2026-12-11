@@ -1,6 +1,7 @@
 import { VaultGrid } from "@/components/vault-grid";
 import { AttackReplay } from "@/components/attack-replay";
 import { RevealOnScroll } from "@/components/reveal";
+import { VaultPanel } from "@/components/vault-panel";
 
 const HOW = [
   {
@@ -90,6 +91,10 @@ export default function Home() {
           <div className="ak-reveal">
             <AttackReplay />
           </div>
+        </div>
+        <div id="vault" className="ak-wrap mt-16">
+          <p className="ak-eyebrow ak-mono mb-5"><b>■</b>&nbsp; your vault · live · open it in incognito too, you won&apos;t see each other</p>
+          <VaultPanel />
         </div>
       </section>
 
