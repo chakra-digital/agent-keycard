@@ -1,0 +1,36 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@500;600&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@1&display=block" rel="stylesheet">
+<style>
+*{margin:0;box-sizing:border-box}
+body{width:1200px;height:630px;background:#0b0b0c;color:#ece8e1;font-family:Geist,sans-serif;position:relative;overflow:hidden}
+.scan{position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(255,255,255,.02) 0 1px,transparent 1px 3px)}
+.grid{position:absolute;right:-30px;top:70px;display:grid;grid-template-columns:repeat(3,120px);gap:22px;opacity:.9}
+.v{height:92px;border:3px solid #2e2e34;position:relative;background-image:radial-gradient(#1d1d22 1.2px,transparent 1.2px);background-size:9px 9px}
+.v:before{content:"";position:absolute;left:-3px;top:34px;width:3px;height:18px;background:#00e5ff;box-shadow:0 0 8px #00e5ff}
+.v.on{border-color:#00e5ff;background-color:rgba(0,229,255,.10);box-shadow:0 0 30px rgba(0,229,255,.25)}
+.v.hit{border-color:#ffb020;box-shadow:0 0 30px rgba(255,176,32,.35)}
+.badge{z-index:5;position:absolute;right:150px;top:278px;font:600 15px 'Geist Mono';letter-spacing:.12em;background:#ffb020;color:#1a1000;padding:6px 11px;box-shadow:0 0 28px rgba(255,176,32,.6)}
+.fade{position:absolute;inset:0;background:linear-gradient(90deg,#0b0b0c 48%,rgba(11,11,12,.55) 70%,rgba(11,11,12,0))}
+.c{position:absolute;left:72px;top:64px;right:72px;bottom:56px;display:flex;flex-direction:column}
+.eb{font:500 18px 'Geist Mono';letter-spacing:.16em;color:#8d8a84;text-transform:uppercase}
+.eb b{color:#00e5ff;font-weight:500}
+h1{margin-top:34px;font-size:76px;line-height:.98;letter-spacing:-.04em;font-weight:600;max-width:760px}
+h1 em{font-family:'Instrument Serif',serif;font-style:italic;font-weight:400;color:#00e5ff;letter-spacing:-.01em;text-shadow:0 0 36px rgba(0,229,255,.4)}
+.ft{margin-top:auto;display:flex;align-items:center;gap:22px;font:500 20px 'Geist Mono'}
+.btn{background:#00e5ff;color:#001417;font-weight:600;padding:12px 20px;box-shadow:0 0 30px rgba(0,229,255,.4)}
+.u{color:#8d8a84}
+</style></head><body>
+<div class="grid">
+<div class="v on"></div><div class="v"></div><div class="v"></div>
+<div class="v"></div><div class="v hit"></div><div class="v on"></div>
+<div class="v"></div><div class="v on"></div><div class="v"></div>
+<div class="v on"></div><div class="v"></div><div class="v"></div>
+</div>
+<div class="badge">ATTACK BLOCKED</div>
+<div class="fade"></div><div class="scan"></div>
+<div class="c">
+<div class="eb"><b>▣</b>&nbsp; Agent Keycard</div>
+<h1>Scoped keys, an audit trail and a <em>kill switch</em> for every AI agent.</h1>
+<div class="ft"><span class="btn">Try to break it →</span><span class="u">agent-keycard.vercel.app</span></div>
+</div>
+</body></html>

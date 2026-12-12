@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono, Instrument_Serif } from "next/font/google";
+import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
 
 const defaultUrl = process.env.VERCEL_PROJECT_PRODUCTION_URL
@@ -10,9 +11,19 @@ const defaultUrl = process.env.VERCEL_PROJECT_PRODUCTION_URL
 
 export const metadata: Metadata = {
   metadataBase: new URL(defaultUrl),
-  title: "Agent Keycard — least privilege for AI agents",
+  title: "Agent Keycard: scoped keys, an audit trail and a kill switch for every AI agent",
   description:
-    "Every company is about to hand AI agents the master key. Agent Keycard gives each agent a keycard instead: even if you trick the AI, Postgres won't open anyone else's box.",
+    "Every company is about to hand AI agents the master key. Agent Keycard gives each agent a keycard instead: even if someone tricks the AI, the database won't hand over anyone else's data.",
+  openGraph: {
+    title: "Agent Keycard",
+    description: "Scoped keys, an audit trail and a kill switch for every AI agent. Try to break it.",
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Agent Keycard",
+    description: "Scoped keys, an audit trail and a kill switch for every AI agent. Try to break it.",
+  },
 };
 
 export const viewport: Viewport = {
@@ -35,7 +46,10 @@ export default function RootLayout({
 }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en" className={`dark ${sans.variable} ${mono.variable} ${serif.variable}`}>
-      <body className="ak-body antialiased">{children}</body>
+      <body className="ak-body antialiased">
+        {children}
+        <Analytics />
+      </body>
     </html>
   );
 }
