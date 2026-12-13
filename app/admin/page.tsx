@@ -212,7 +212,7 @@ export default function AdminPage() {
             </div>
           </div>
 
-          {/* global audit trail */}
+          {/* audit trail: every workspace */}
           <div className="ak-panel">
             <div className="ak-panel-bar ak-mono">
               <span>audit trail · all workspaces</span><span>events only · no raw text</span>

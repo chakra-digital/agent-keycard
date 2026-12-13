@@ -4,8 +4,8 @@
 
 🥈 2nd place, Supabase Builder Day Austin · global finalist
 
-- **Live:** https://agent-keycard-v2.vercel.app · admin: [/admin](https://agent-keycard-v2.vercel.app/admin)
-- **Builder Day submission (frozen):** https://agent-keycard.vercel.app · tag [`builderday-submission`](https://github.com/chakra-digital/agent-keycard/tree/builderday-submission)
+- **Live:** https://agent-keycard.vercel.app · admin: [/admin](https://agent-keycard.vercel.app/admin)
+- **Builder Day submission (as judged):** tag [`builderday-submission`](https://github.com/chakra-digital/agent-keycard/tree/builderday-submission)
 
 ![Agent Keycard](docs/screenshot.png)
 
@@ -28,9 +28,9 @@ Every agent run gets a **keycard instead of a master key**: the caller's own sho
                     2. read mission + keycards AS THE CALLER → RLS returns only their rows
                     3. skip revoked agents (kill switch), log "revoked_agent_denied"
                     4. Promise.all → 3 Claude agents (claude-haiku-5-5, 250 tokens each)
-                         Guard     · prompt injection / data exfiltration check
-                         Diagnose  · bottleneck + 30-day fix
-                         Stack Map · two tools to connect first
+                         Guard      · prompt injection / data exfiltration check
+                         Analyst    · root cause + next steps
+                         Integrator · two systems to connect first
                     5. write agent_runs + audit_log (event names only, no raw text)
                     6. broadcast world counters (Realtime Broadcast)
     ◀── result cards stream back via Realtime (postgres_changes, RLS-filtered), 1s polling fallback

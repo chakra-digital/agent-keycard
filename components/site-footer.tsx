@@ -17,6 +17,8 @@ export function WaitlistForm() {
 
   async function onSubmit(e: React.FormEvent) {
     e.preventDefault();
+    const hp = (e.currentTarget as HTMLFormElement).elements.namedItem("company") as HTMLInputElement | null;
+    if (hp?.value) { setState("done"); setMsg("You're on the list."); return; } // bot
     const v = email.trim().toLowerCase();
     if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v)) { setState("error"); setMsg("That email doesn't look right."); return; }
     setState("busy");
@@ -28,6 +30,7 @@ export function WaitlistForm() {
 
   return (
     <form onSubmit={onSubmit} className="flex w-full max-w-md flex-col gap-3 sm:flex-row">
+      <input name="company" tabIndex={-1} autoComplete="off" aria-hidden className="absolute -left-[9999px] h-0 w-0 opacity-0" />
       <input
         type="email" required value={email} onChange={(e) => setEmail(e.target.value)}
         placeholder="you@company.com" aria-label="Work email" disabled={state === "done"}
@@ -70,7 +73,7 @@ export function SiteFooter() {
             <SocialIcons size={16} />
             <div className="flex flex-wrap gap-4 text-[11px]" style={{ color: "var(--ak-dim)" }}>
               <a href="https://github.com/chakra-digital/agent-keycard" target="_blank" rel="noreferrer" className="transition hover:text-[var(--ak-cyan)]">GitHub ↗</a>
-              <a href="https://agent-keycard.vercel.app" target="_blank" rel="noreferrer" className="transition hover:text-[var(--ak-cyan)]">v2 · R&amp;D build · Builder Day submission ↗</a>
+              <a href="https://github.com/chakra-digital/agent-keycard/tree/builderday-submission" target="_blank" rel="noreferrer" className="transition hover:text-[var(--ak-cyan)]">🥈 Supabase Builder Day · original submission ↗</a>
               <a href="https://webdev.teknium.io" target="_blank" rel="noreferrer" className="transition hover:text-[var(--ak-cyan)]">design language: Uncommon Web ↗</a>
             </div>
           </div>

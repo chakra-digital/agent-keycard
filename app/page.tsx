@@ -9,24 +9,24 @@ const HOW = [
   {
     n: "01",
     t: "A keycard, not a master key",
-    d: "Every agent run gets a short-lived, user-scoped token. No service keys in prompts, no shared admin access. Each agent can open exactly one vault.",
+    d: "Every agent run gets a short-lived, user-scoped token. No service keys in prompts, no shared admin access. Each agent can reach exactly one workspace.",
   },
   {
     n: "02",
     t: "Three agents, in parallel",
-    d: "Guard flags prompt injection and data leaks. Diagnose names the bottleneck and a 30-day fix. Stack Map picks the two tools to connect first.",
+    d: "Guard checks every task for injection and data-leak attempts. The Analyst finds the root cause and next steps. The Integrator picks the two systems to connect first.",
   },
   {
     n: "03",
-    t: "Postgres holds the lock",
+    t: "The database holds the lock",
     d: "Row Level Security runs inside the database. Even if the model is fooled, the query comes back with your rows and nobody else's.",
   },
 ];
 
 const SUPA = [
-  { t: "Auth", d: "Anonymous sign-in gives every visitor their own vault in under a second." },
+  { t: "Auth", d: "Anonymous sign-in gives every visitor their own workspace in under a second." },
   { t: "Postgres RLS", d: "The policy is the perimeter. user_id = auth.uid(), enforced on every row." },
-  { t: "Edge Functions", d: "orchestrate checks the caller's keycard, then fans out to three agents at once." },
+  { t: "Edge Functions", d: "The orchestrator checks the caller's keycard and revocations, then runs three agents at once." },
   { t: "Realtime", d: "Agent results and world counters stream in live over Broadcast." },
 ];
 
@@ -101,7 +101,7 @@ export default function Home() {
             <p className="ak-eyebrow ak-mono"><b>●</b>&nbsp; what it looks like at scale</p>
             <h2 className="ak-h2 mt-4">Every agent gets <em>one door.</em></h2>
             <p className="ak-lede mt-5" style={{ fontSize: 18 }}>
-              Agents pass through a keycard gate into exactly one vault. Attacks bounce off the gate, and every
+              Agents pass through a keycard gate into exactly one workspace. Attacks bounce off the gate, and every
               attempt lands in the audit trail.
             </p>
             <div className="mt-6"><AttackReplay /></div>
@@ -131,22 +131,22 @@ export default function Home() {
                 <p>{h.d}</p>
                 {h.n === "03" && (
                   <div className="ak-code ak-mono">
-                    <span className="c">create policy</span> &quot;own vault&quot;{"\n"}
+                    <span className="c">create policy</span> &quot;own workspace&quot;{"\n"}
                     {"  "}<span className="c">on</span> missions <span className="c">for select</span>{"\n"}
                     {"  "}<span className="c">using</span> (user_id = <span className="a">auth.uid()</span>);
                   </div>
                 )}
                 {h.n === "02" && (
                   <div className="ak-code ak-mono">
-                    <span className="a">guard</span>    ▸ injection? leak?{"\n"}
-                    <span className="c">diagnose</span> ▸ bottleneck + 30d fix{"\n"}
-                    <span className="c">stackmap</span> ▸ connect 2 tools
+                    <span className="a">guard</span>      ▸ injection? leak?{"\n"}
+                    <span className="c">analyst</span>    ▸ root cause + next steps{"\n"}
+                    <span className="c">integrator</span> ▸ connect 2 systems
                   </div>
                 )}
                 {h.n === "01" && (
                   <div className="ak-code ak-mono">
                     <span className="r">✕</span> service_role  <span style={{ color: "var(--ak-dim)" }}>{"// master key"}</span>{"\n"}
-                    <span className="c">✓</span> user JWT     <span style={{ color: "var(--ak-dim)" }}>{"// one vault"}</span>
+                    <span className="c">✓</span> user JWT     <span style={{ color: "var(--ak-dim)" }}>{"// one workspace"}</span>
                   </div>
                 )}
               </div>
